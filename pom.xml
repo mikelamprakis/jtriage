@@ -11,6 +11,13 @@
   <name>jtriage</name>
   <description>Triage a running JVM (local, SSH or Kubernetes): collects thread, heap and GC evidence and produces a root-cause HTML report, optionally written by an LLM.</description>
 
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

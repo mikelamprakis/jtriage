@@ -124,3 +124,7 @@ CLI (picocli)
 ```
 
 Raw JVM logs are never sent to the LLM — only the normalized evidence JSON.
+
+## License
+
+[MIT](LICENSE) © 2026 Michail Lamprakis
