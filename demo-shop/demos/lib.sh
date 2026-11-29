@@ -95,13 +95,16 @@ report_summary() {
 import re, html, sys
 s = open(sys.argv[1]).read()
 s = re.sub(r'<style.*?</style>', '', s, flags=re.S)
+s = re.sub(r'<(script|button)\b.*?</\1>', '', s, flags=re.S)
+s = re.sub(r'<span class="num">.*?</span>', '', s)
+s = s.replace('</span><span>', ' · ')
 s = re.sub(r'</(h1|h2|h3|p|li|tr|div|pre)>', '\n', s)
 s = re.sub(r'</t[dh]>', ' | ', s)
 s = html.unescape(re.sub(r'<[^>]+>', '', s))
 lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in s.split('\n')]
 lines = [l for l in lines if l]
 want = {'Summary', 'Root Cause Analysis', 'Evidence', 'Recommendations', 'Next Steps'}
-stop = {'Thread Analysis', 'Memory Analysis', 'GC Analysis'}
+stop = {'Diagnosis confidence', 'Thread Analysis', 'Memory Analysis', 'GC Analysis', 'Collection Notes'}
 show = False
 for l in lines:
     if l in want: show = True; print('\n  ' + l.upper()); continue

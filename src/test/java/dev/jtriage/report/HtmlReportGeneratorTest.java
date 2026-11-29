@@ -46,4 +46,21 @@ class HtmlReportGeneratorTest {
         assertFalse(html.contains("<script>alert(1)</script>"), "HTML must be escaped");
         assertTrue(html.contains("&lt;script&gt;"));
     }
+
+    @Test
+    void hasThemeToggleAndFullyExpandedThemeCss() {
+        Evidence evidence = new Evidence(
+                new Evidence.TargetInfo("local", "local machine", 1, "2026-07-06T12:00:00Z"), null, null, null);
+        Diagnosis diagnosis = new Diagnosis("s", "r", 50, List.of(), List.of(), List.of());
+        DiagnosticBundle bundle = new DiagnosticBundle(null, null, null, null, null, null, List.of());
+
+        String html = HtmlReportGenerator.generate(evidence, diagnosis, "test", null, bundle);
+
+        for (String choice : List.of("auto", "light", "dark")) {
+            assertTrue(html.contains("data-theme-choice=\"" + choice + "\""), "missing theme option: " + choice);
+        }
+        assertTrue(html.contains(":root[data-theme=\"dark\"]"));
+        assertFalse(html.contains("/*LIGHT*/") || html.contains("/*DARK*/"), "theme tokens must be expanded");
+        assertTrue(html.contains("2026-07-06 12:00:00 UTC"), "collection time should be human-readable");
+    }
 }
