@@ -1,0 +1,20 @@
+# Copy to jtriage.properties (this directory) or ~/.jtriage/jtriage.properties, then: chmod 600 <file>
+# jtriage.properties is gitignored. Never commit a real key.
+#
+# Precedence for every setting: CLI flag > environment variable > this file > built-in default.
+
+# Backend: auto | openai | ollama | none   (env: JTRIAGE_AI, flag: --ai)
+ai=openai
+
+# Model name (env: JTRIAGE_MODEL, flag: --model)
+model=gpt-4o-mini
+
+# API key for OpenAI or any OpenAI-compatible provider (env: OPENAI_API_KEY)
+openai.api.key=sk-...
+
+# Endpoint (env: OPENAI_BASE_URL). Default: https://api.openai.com/v1
+# OpenRouter: set this and use vendor/model names, e.g. model=openai/gpt-4o-mini
+#openai.base.url=https://openrouter.ai/api/v1
+
+# Local Ollama (env: OLLAMA_URL, flag: --ollama-url)
+#ollama.url=http://localhost:11434

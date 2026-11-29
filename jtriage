@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# Convenience launcher: build once with `mvn package`, then run `./jtriage analyze --pid ...`
+exec java -jar "$(dirname "$0")/target/jtriage.jar" "$@"
